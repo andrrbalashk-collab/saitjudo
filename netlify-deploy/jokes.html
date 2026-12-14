@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Жарти — Світ Дзюдо</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+    <style>
+        /* Картка, в якій показується жарт */
+        #joke {
+            background-color: #f4f6f9;
+            border-left: 4px solid #415a77;
+            border-radius: 6px;
+            padding: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            min-height: 80px;
+            margin: 20px 0;
+        }
+
+        #joke-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #1b263b;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #joke-button:hover {
+            background-color: #415a77;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">Жарти</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="history.html">Історія дзюдо</a></li>
+                <li><a href="athletes.html">Відомі спортсмени</a></li>
+                <li><a href="rules.html">Правила</a></li>
+                <li><a href="animation.html">Анімація</a></li>
+                <li><a href="survey.php">Анкета</a></li>
+                <li><a href="jokes.html" class="active">Жарти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <aside>
+            <h3>Як це працює</h3>
+            <p class="fact">Жарти лежать у файлі jokes.txt на сервері. Сторінка завантажує його за допомогою AJAX (XMLHttpRequest) і показує випадковий жарт без перезавантаження.</p>
+        </aside>
+
+        <main>
+            <h2>Випадковий жарт про дзюдо</h2>
+
+            <div id="joke">Завантаження…</div>
+
+            <button id="joke-button" onclick="showRandomJoke()">Інший жарт</button>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Веб-сайт про Дзюдо. Всі права захищено.</p>
+    </footer>
+
+    <script>
+        // Завантажує файл з жартами і показує один випадковий жарт
+        function showRandomJoke() {
+            // Створюємо AJAX-запит до сервера
+            var xhttp = new XMLHttpRequest();
+
+            // Ця функція викликається щоразу, коли змінюється стан запиту
+            xhttp.onreadystatechange = function () {
+                // readyState 4 — відповідь отримано, status 200 — успішно
+                if (this.readyState == 4 && this.status == 200) {
+                    // Розбиваємо текст файлу на рядки: один рядок — один жарт
+                    var lines = xhttp.responseText.split("\n");
+                    var jokes = [];
+                    for (var i = 0; i < lines.length; i++) {
+                        var line = lines[i].trim();
+                        if (line != "") {
+                            jokes.push(line);   // пропускаємо порожні рядки
+                        }
+                    }
+
+                    // Випадковий номер від 0 до (кількість жартів - 1)
+                    var index = Math.floor(Math.random() * jokes.length);
+
+                    // Виводимо жарт на сторінку
+                    document.getElementById("joke").innerHTML = jokes[index];
+                }
+            };
+
+            // GET-запит до файлу jokes.txt; true — асинхронно (у фоновому режимі)
+            xhttp.open("GET", "jokes.txt", true);
+            xhttp.send();
+        }
+
+        // Показуємо перший жарт одразу після завантаження сторінки
+        showRandomJoke();
+    </script>
+
+</body>
+</html>

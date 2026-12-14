@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Дзюдо — Головна</title>
+    <!-- Спосіб 3: зовнішній CSS-файл через <link> -->
+    <link rel="stylesheet" href="Untitled-1.css">
+    <!-- Спосіб 2: вбудований блок <style> у межах head -->
+    <style>
+        #main-photo {
+            width: 400px;
+            display: block;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">Світ Дзюдо</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Головна</a></li>
+                <li><a href="history.html">Історія дзюдо</a></li>
+                <li><a href="athletes.html">Відомі спортсмени</a></li>
+                <li><a href="rules.html">Правила</a></li>
+                <li><a href="animation.html">Анімація</a></li>
+                <li><a href="survey.php">Анкета</a></li>
+                <li><a href="jokes.html">Жарти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <aside>
+            <h3>Цікавий факт</h3>
+            <p class="fact">Слово «дзюдо» перекладається з японської мови як «гнучкий шлях» або «м'який шлях».</p>
+        </aside>
+
+        <main>
+            <h2>Що таке дзюдо?</h2>
+            <img id="main-photo" src="https://i.pinimg.com/736x/2b/aa/e5/2baae5f2abc08ae483c5dfa6012722ff.jpg" alt="Дзюдо">
+            <p class="lead">
+                Дзюдо — це японське бойове мистецтво та вид спорту.
+                Воно було створене Дзіґоро Кано наприкінці XIX століття.
+                У дзюдо використовуються кидки, утримання та больові прийоми.
+            </p>
+
+            <!-- Спосіб 1: inline-стиль через атрибут style -->
+            <h2 style="border-bottom: 2px solid #778da9; padding-bottom: 5px;">Основні розділи нашого сайту</h2>
+            <ul class="styled-list">
+                <li>Історія дзюдо</li>
+                <li>Відомі спортсмени</li>
+                <li>Основні правила</li>
+            </ul>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Веб-сайт про Дзюдо. Всі права захищено.</p>
+    </footer>
+
+</body>
+</html>
