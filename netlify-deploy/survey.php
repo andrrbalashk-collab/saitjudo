@@ -145,6 +145,9 @@ if (isset($_POST["ajax"])) {
                 <li><a href="animation.html">Анімація</a></li>
                 <li><a href="survey.php" class="active">Анкета</a></li>
                 <li><a href="jokes.html">Жарти</a></li>
+                <li><a href="table.html">Таблиця</a></li>
+                <li><a href="people.php">REST API</a></li>
+                <li><a href="preview.php">Анкети (JSON)</a></li>
             </ul>
         </nav>
     </header>

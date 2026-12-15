@@ -1,0 +1,21 @@
+{
+    "status": "ok",
+    "groups": [
+        {
+            "group": "Тренери",
+            "people": [
+                { "first_name": "Олександр", "last_name": "Коваль", "age": 45, "city": "Вінниця" },
+                { "first_name": "Ірина", "last_name": "Мельник", "age": 38, "city": "Київ" }
+            ]
+        },
+        {
+            "group": "Спортсмени",
+            "people": [
+                { "first_name": "Максим", "last_name": "Бондар", "age": 19, "city": "Вінниця" },
+                { "first_name": "Софія", "last_name": "Ткаченко", "age": 17, "city": "Львів" },
+                { "first_name": "Денис", "last_name": "Шевчук", "age": 21, "city": "Одеса" },
+                { "first_name": "Анна", "last_name": "Кравець", "age": 18, "city": "Вінниця" }
+            ]
+        }
+    ]
+}

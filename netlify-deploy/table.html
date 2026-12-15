@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблиця — Світ Дзюдо</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+    <style>
+        .table-buttons button {
+            padding: 10px 16px;
+            margin: 0 8px 8px 0;
+            border: none;
+            border-radius: 4px;
+            background-color: #1b263b;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .table-buttons button:hover {
+            background-color: #415a77;
+        }
+
+        #status {
+            color: #555555;
+            font-size: 14px;
+        }
+
+        /* Стовпець, за яким відсортовано таблицю */
+        .athletes-table th.sorted {
+            background-color: #415a77;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">Таблиця</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="history.html">Історія дзюдо</a></li>
+                <li><a href="athletes.html">Відомі спортсмени</a></li>
+                <li><a href="rules.html">Правила</a></li>
+                <li><a href="animation.html">Анімація</a></li>
+                <li><a href="survey.php">Анкета</a></li>
+                <li><a href="jokes.html">Жарти</a></li>
+                <li><a href="table.html" class="active">Таблиця</a></li>
+                <li><a href="people.php">REST API</a></li>
+                <li><a href="preview.php">Анкети (JSON)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <aside>
+            <h3>Переваги jQuery</h3>
+            <ul class="styled-list">
+                <li>Менше коду: AJAX-запит — один рядок <code>$.getJSON()</code></li>
+                <li>Простий пошук елементів: <code>$("#id")</code></li>
+                <li>Однаково працює в різних браузерах</li>
+                <li>Зручно створювати й змінювати HTML-елементи</li>
+            </ul>
+        </aside>
+
+        <main>
+            <h2>Дані з сервера lab.vntu.org</h2>
+
+            <div class="table-buttons">
+                <button id="refresh-button">Оновити дані</button>
+                <button id="sort-name">Сортувати за іменем (name)</button>
+                <button id="sort-affiliation">Сортувати за фракцією (affiliation)</button>
+            </div>
+
+            <p id="status">Завантаження…</p>
+
+            <table id="api-table" class="athletes-table">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Веб-сайт про Дзюдо. Всі права захищено.</p>
+    </footer>
+
+    <!-- Підключаємо бібліотеку jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        var API_URL = "http://lab.vntu.org/api-server/lab7.php";
+        var rows = [];      // записи, які показуються в таблиці
+        var sortField = ""; // поле, за яким відсортовано
+
+        // Якщо сервер довго не відповідає — чекаємо не більше 10 секунд
+        $.ajaxSetup({ timeout: 10000 });
+
+        // Перетворює відповідь сервера на масив записів
+        function toArray(data) {
+            if ($.isArray(data)) {
+                return data;                        // уже масив: [ {...}, {...} ]
+            }
+            for (var key in data) {
+                if ($.isArray(data[key])) {
+                    return data[key];               // масив усередині: { "data": [ ... ] }
+                }
+            }
+            return $.map(data, function (item) {    // об'єкт об'єктів: { "1": {...}, "2": {...} }
+                return item;
+            });
+        }
+
+        // Текст для клітинки таблиці
+        function cellText(value) {
+            if (value == null) {
+                return "";
+            }
+            if (typeof value == "object") {
+                return JSON.stringify(value);
+            }
+            return String(value);
+        }
+
+        // Будує таблицю з масиву rows
+        function showTable() {
+            var thead = $("#api-table thead").empty();
+            var tbody = $("#api-table tbody").empty();
+
+            if (rows.length == 0) {
+                tbody.append("<tr><td>Даних немає</td></tr>");
+                return;
+            }
+
+            // Назви стовпців беремо з полів першого запису
+            var columns = Object.keys(rows[0]);
+
+            var headRow = $("<tr>");
+            $.each(columns, function (i, column) {
+                var th = $("<th>").text(column);
+                if (column == sortField) {
+                    th.addClass("sorted").text(column + " ▲");
+                }
+                headRow.append(th);
+            });
+            thead.append(headRow);
+
+            $.each(rows, function (i, row) {
+                var tr = $("<tr>");
+                $.each(columns, function (j, column) {
+                    tr.append($("<td>").text(cellText(row[column])));
+                });
+                tbody.append(tr);
+            });
+        }
+
+        // Показує отримані дані і повідомлення, звідки вони
+        function onLoad(data, source) {
+            rows = toArray(data);
+            sortField = "";
+            showTable();
+            var time = new Date().toLocaleTimeString("uk-UA");
+            $("#status").text("Оновлено о " + time + " — " + source + ". Записів: " + rows.length);
+        }
+
+        // Завантажує дані з сервера (AJAX-запит через jQuery)
+        function loadData() {
+            $("#status").text("Завантаження…");
+
+            // 1) Пробуємо отримати дані напряму з сервера лабораторії
+            $.getJSON(API_URL)
+                .done(function (data) {
+                    onLoad(data, "дані з сервера lab.vntu.org");
+                })
+                .fail(function () {
+                    // 2) Браузер може заблокувати запит до іншого сайту (CORS) —
+                    //    тоді беремо ті самі дані через наш PHP-скрипт api.php
+                    $.getJSON("api.php")
+                        .done(function (data) {
+                            onLoad(data, "дані з сервера lab.vntu.org (через api.php)");
+                        })
+                        .fail(function () {
+                            // 3) Сервер лабораторії недоступний — показуємо тестові дані
+                            $.getJSON("lab7-test.json").done(function (data) {
+                                onLoad(data, "⚠ сервер lab.vntu.org недоступний, показано тестові дані з файлу lab7-test.json");
+                            });
+                        });
+                });
+        }
+
+        // Сортує записи за вказаним полем (за алфавітом)
+        function sortBy(field) {
+            rows.sort(function (a, b) {
+                return cellText(a[field]).localeCompare(cellText(b[field]), "uk");
+            });
+            sortField = field;
+            showTable();
+        }
+
+        // Кнопки
+        $("#refresh-button").click(loadData);
+        $("#sort-name").click(function () {
+            sortBy("name");
+        });
+        $("#sort-affiliation").click(function () {
+            sortBy("affiliation");
+        });
+
+        // Завантажуємо дані одразу після відкриття сторінки
+        loadData();
+    </script>
+
+</body>
+</html>
