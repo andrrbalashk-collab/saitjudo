@@ -1,0 +1,7 @@
+# Netlify не виконує PHP, тому замість PHP-сторінок показуємо статичні сторінки.
+# "200!" означає: адреса в браузері не змінюється, а показується вказаний файл.
+/people.php    /people-static.html   200!
+/survey.php    /php-only.html        200!
+/preview.php   /php-only.html        200!
+/json.php      /php-only.html        200!
+/api.php       /php-only.html        200!

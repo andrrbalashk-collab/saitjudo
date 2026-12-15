@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>REST API — Світ Дзюдо</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+    <style>
+        .warning {
+            background-color: #fff4e5;
+            border-left: 4px solid #e65100;
+            padding: 12px 15px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background-color: #f4f6f9;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">REST API</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="history.html">Історія дзюдо</a></li>
+                <li><a href="athletes.html">Відомі спортсмени</a></li>
+                <li><a href="rules.html">Правила</a></li>
+                <li><a href="animation.html">Анімація</a></li>
+                <li><a href="survey.php">Анкета</a></li>
+                <li><a href="jokes.html">Жарти</a></li>
+                <li><a href="table.html">Таблиця</a></li>
+                <li><a href="people.php" class="active">REST API</a></li>
+                <li><a href="preview.php">Анкети (JSON)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <aside>
+            <h3>Як це працює</h3>
+            <p class="fact">PHP надсилає GET-запит до REST API функцією file_get_contents(), перетворює отриманий JSON в об'єкти функцією json_decode() і збирає всіх людей в один масив.</p>
+        </aside>
+
+        <main>
+            <h2>Люди з REST API</h2>
+
+            <p class="warning" style="background-color: #eef2f7; border-left-color: #415a77;">ℹ Це статична копія сторінки people.php: Netlify не виконує PHP-код, тому сторінку згенеровано заздалегідь на PHP-сервері. Справжня сторінка працює на комп'ютері (файл start-site.bat), а її код є на GitHub.</p>
+
+            <p>Адреса запиту: <code>http://lab.vntu.org/api-server/lab8.php?user=student&amp;pass=p%40ssw0rd</code></p>
+
+                            <p class="warning">⚠ Сервер lab.vntu.org зараз недоступний, тому показано тестові дані з файлу lab8-test.json.</p>
+            
+                            <p>Записів про людей: <b>6</b></p>
+
+                <table class="athletes-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                                                            <th>first_name</th>
+                                                            <th>last_name</th>
+                                                            <th>age</th>
+                                                            <th>city</th>
+                                                    </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr>
+                                <td>1</td>
+                                                                    <td>Олександр</td>
+                                                                    <td>Коваль</td>
+                                                                    <td>45</td>
+                                                                    <td>Вінниця</td>
+                                                            </tr>
+                                                    <tr>
+                                <td>2</td>
+                                                                    <td>Ірина</td>
+                                                                    <td>Мельник</td>
+                                                                    <td>38</td>
+                                                                    <td>Київ</td>
+                                                            </tr>
+                                                    <tr>
+                                <td>3</td>
+                                                                    <td>Максим</td>
+                                                                    <td>Бондар</td>
+                                                                    <td>19</td>
+                                                                    <td>Вінниця</td>
+                                                            </tr>
+                                                    <tr>
+                                <td>4</td>
+                                                                    <td>Софія</td>
+                                                                    <td>Ткаченко</td>
+                                                                    <td>17</td>
+                                                                    <td>Львів</td>
+                                                            </tr>
+                                                    <tr>
+                                <td>5</td>
+                                                                    <td>Денис</td>
+                                                                    <td>Шевчук</td>
+                                                                    <td>21</td>
+                                                                    <td>Одеса</td>
+                                                            </tr>
+                                                    <tr>
+                                <td>6</td>
+                                                                    <td>Анна</td>
+                                                                    <td>Кравець</td>
+                                                                    <td>18</td>
+                                                                    <td>Вінниця</td>
+                                                            </tr>
+                                            </tbody>
+                </table>
+            
+            <details>
+                <summary>Показати отриманий JSON</summary>
+                <pre>{
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;groups&quot;: [
+        {
+            &quot;group&quot;: &quot;Тренери&quot;,
+            &quot;people&quot;: [
+                { &quot;first_name&quot;: &quot;Олександр&quot;, &quot;last_name&quot;: &quot;Коваль&quot;, &quot;age&quot;: 45, &quot;city&quot;: &quot;Вінниця&quot; },
+                { &quot;first_name&quot;: &quot;Ірина&quot;, &quot;last_name&quot;: &quot;Мельник&quot;, &quot;age&quot;: 38, &quot;city&quot;: &quot;Київ&quot; }
+            ]
+        },
+        {
+            &quot;group&quot;: &quot;Спортсмени&quot;,
+            &quot;people&quot;: [
+                { &quot;first_name&quot;: &quot;Максим&quot;, &quot;last_name&quot;: &quot;Бондар&quot;, &quot;age&quot;: 19, &quot;city&quot;: &quot;Вінниця&quot; },
+                { &quot;first_name&quot;: &quot;Софія&quot;, &quot;last_name&quot;: &quot;Ткаченко&quot;, &quot;age&quot;: 17, &quot;city&quot;: &quot;Львів&quot; },
+                { &quot;first_name&quot;: &quot;Денис&quot;, &quot;last_name&quot;: &quot;Шевчук&quot;, &quot;age&quot;: 21, &quot;city&quot;: &quot;Одеса&quot; },
+                { &quot;first_name&quot;: &quot;Анна&quot;, &quot;last_name&quot;: &quot;Кравець&quot;, &quot;age&quot;: 18, &quot;city&quot;: &quot;Вінниця&quot; }
+            ]
+        }
+    ]
+}
+</pre>
+            </details>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Веб-сайт про Дзюдо. Всі права захищено.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Потрібен PHP-сервер — Світ Дзюдо</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+    <style>
+        .info {
+            background-color: #eef2f7;
+            border-left: 4px solid #415a77;
+            padding: 12px 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">Потрібен PHP-сервер</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="history.html">Історія дзюдо</a></li>
+                <li><a href="athletes.html">Відомі спортсмени</a></li>
+                <li><a href="rules.html">Правила</a></li>
+                <li><a href="animation.html">Анімація</a></li>
+                <li><a href="survey.php">Анкета</a></li>
+                <li><a href="jokes.html">Жарти</a></li>
+                <li><a href="table.html">Таблиця</a></li>
+                <li><a href="people.php">REST API</a></li>
+                <li><a href="preview.php">Анкети (JSON)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <aside>
+            <h3>Чому так</h3>
+            <p class="fact">Netlify розміщує лише статичні файли: HTML, CSS і JavaScript. PHP-код виконується на сервері, а Netlify такого сервера не має.</p>
+        </aside>
+
+        <main>
+            <h2>Ця сторінка працює лише на PHP-сервері</h2>
+
+            <p class="info">Сторінка <b id="page-name">цієї адреси</b> написана мовою PHP, тому на Netlify вона працювати не може.</p>
+
+            <p>Як подивитися сторінку:</p>
+            <ol class="styled-list">
+                <li>Запустити сайт на комп'ютері файлом <b>start-site.bat</b> — він запускає вбудований сервер PHP.</li>
+                <li>Відкрити потрібну сторінку в меню сайту.</li>
+            </ol>
+
+            <p>Код усіх PHP-сторінок є на GitHub:
+                <a href="https://github.com/andrrbalashk-collab/saitjudo">github.com/andrrbalashk-collab/saitjudo</a></p>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Веб-сайт про Дзюдо. Всі права захищено.</p>
+    </footer>
+
+    <script>
+        // Netlify показує цю сторінку замість PHP-файлу, а адреса в браузері залишається тією ж —
+        // беремо з неї назву сторінки (наприклад, "survey.php")
+        var name = location.pathname.split("/").pop();
+        if (name.endsWith(".php")) {
+            document.getElementById("page-name").textContent = name;
+        }
+    </script>
+
+</body>
+</html>
